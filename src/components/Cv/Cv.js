@@ -1,13 +1,8 @@
-import React, { useEffect } from 'react';
-import AOS from 'aos';
-import 'aos/dist/aos.css';
+import React from 'react';
+import { Helmet } from 'react-helmet';
 import './Cv.css';
 
 const Cv = () => {
-  useEffect(() => {
-    AOS.init({ duration: 700, once: true });
-  }, []);
-
   const printCv = () => window.print();
 
   const itSkills = ['Support IT', 'Windows 10/11', 'Hardware', 'Maintenance', 'Dépannage', 'TCP/IP', 'LAN / Wi-Fi', 'DHCP / DNS', 'PowerShell', 'Switches'];
@@ -30,12 +25,20 @@ const Cv = () => {
   ];
 
   return (
-    <main className="cv-page">
+    <>
+    <Helmet>
+      <title>CV Issa KAMARA | Support IT, Systèmes, Réseaux &amp; Solutions SI</title>
+      <meta name="description" content="Consultez et téléchargez le CV d’Issa KAMARA : 13+ ans d’expérience en support IT, systèmes, réseaux et développement de solutions SI au Sénégal." />
+      <link rel="canonical" href="https://issa-portfeuil.netlify.app/cv" />
+      <meta property="og:title" content="CV Issa KAMARA | Support IT & Solutions SI" />
+      <meta property="og:url" content="https://issa-portfeuil.netlify.app/cv" />
+    </Helmet>
+    <div className="cv-page">
       <button className="cv-print-button no-print" type="button" onClick={printCv} aria-label="Télécharger ou imprimer le CV en PDF">
         <span aria-hidden="true">PDF</span> Télécharger / Imprimer
       </button>
 
-      <article className="cv-sheet" ref={null} data-aos="fade-up" aria-label="CV professionnel d'Issa Kamara">
+      <article className="cv-sheet" aria-label="CV professionnel d'Issa Kamara">
         <aside className="cv-sidebar">
           <div className="cv-avatar">IK</div>
           <h1>ISSA KAMARA</h1>
@@ -119,7 +122,8 @@ const Cv = () => {
           </footer>
         </section>
       </article>
-    </main>
+    </div>
+    </>
   );
 };
 

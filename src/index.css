@@ -2,80 +2,53 @@
 @tailwind components;
 @tailwind utilities;
 
-/* index.css - Base globale propre pour ton app React */
-
-:root { --navy: #071b24; --ink: #102d35; --muted: #5d7478; --accent: #73e6d2; --accent-deep: #087b78; --background-color: #f5f8f6; --surface: #ffffff; --line: #d7e4e0; --transition-speed: .2s; }
-
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-
+:root {
+  color-scheme: dark;
+  --background: #060913;
+  --background-soft: #0a1020;
+  --navy: #0b1425;
+  --ink: #edf5ff;
+  --muted: #99a9bd;
+  --accent: #06b6d4;
+  --accent-2: #60a5fa;
+  --accent-deep: #0e7490;
+  --surface: #101a2b;
+  --line: rgba(148, 163, 184, .17);
+  --glass-border: rgba(6, 182, 212, .16);
+  --transition-speed: .2s;
 }
 
-html {
-  scroll-behavior: smooth;
-}
-
+* { box-sizing: border-box; }
+html { min-width: 320px; overflow-x: hidden; scroll-behavior: smooth; scroll-padding-top: 100px; }
 body {
-  font-family: 'Manrope', 'Segoe UI', sans-serif;
-  background-color: var(--background-color);
-  color: var(--ink);
-  line-height: 1.6;
+  min-width: 320px;
+  margin: 0;
   overflow-x: hidden;
+  background:
+    radial-gradient(ellipse at 12% 8%, rgba(6,182,212,.075), transparent 31rem),
+    radial-gradient(ellipse at 92% 38%, rgba(37,99,235,.065), transparent 38rem),
+    var(--background);
+  color: var(--ink);
+  font-family: 'Manrope', 'Segoe UI', sans-serif;
+  line-height: 1.65;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
 }
-
-a {
-  text-decoration: none;
-  color: inherit;
-  transition: color var(--transition-speed);
+#root { min-height: 100vh; }
+::selection { background: rgba(6,182,212,.35); color: #fff; }
+a { color: inherit; text-decoration: none; transition: color var(--transition-speed); }
+button, input, textarea { font: inherit; }
+button { cursor: pointer; }
+button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible {
+  outline: 2px solid #67e8f9;
+  outline-offset: 3px;
 }
-
-a:hover {
-  color: var(--accent-deep);
-}
-
-img {
-  max-width: 100%;
-  height: auto;
-  display:block;
-}
-
-ul {
-  list-style: none;
-  padding: 0;
-}
-
-button {
-  font-family: inherit;
-  cursor: pointer;
-  border: none;
-  background: none;
-  transition: background-color var(--transition-speed), color var(--transition-speed);
-}
-
+img { display: block; max-width: 100%; }
+ul { padding: 0; list-style: none; }
 h1, h2, h3, h4, h5, h6 { font-family: 'Manrope', 'Segoe UI', sans-serif; }
+section { margin: 0; }
 
-input, textarea, select {
-  font-family: inherit;
-  outline: none;
-  border: 1px solid #ccc;
-  padding: 10px;
-  border-radius: 4px;
-  width: 100%;
-}
-
-section { margin-bottom: 0; }
-
-code {
-  font-family: 'Courier New', Courier, monospace;
-  background: #f4f4f4;
-  padding: 2px 4px;
-  border-radius: 4px;
-}
-
-.container {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 20px;
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }

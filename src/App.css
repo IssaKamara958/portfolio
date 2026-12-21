@@ -2,6 +2,5 @@ html {
   scroll-behavior: smooth;
 }
 
-.app {
-  text-align: center;
-}
+.App { min-height: 100vh; }
+main { display: block; }

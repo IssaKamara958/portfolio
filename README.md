@@ -1,4 +1,4 @@
-# Issa KAMARA — Portfolio IT &amp; Solutions SI
+# Issa KAMARA — Portfolio IT & Solutions SI
 
 [![Site](https://img.shields.io/badge/Portfolio-En%20ligne-06B6D4)](https://issa-portfeuil.netlify.app/)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Issa%20Kamara-0A66C2)](https://www.linkedin.com/in/issakamara/)
@@ -55,22 +55,34 @@ Il intervient notamment sur **Thiès, Mbour/Saly et Dakar** et développe ses so
 
 ```text
 public/
-├── index.html        # SEO, métadonnées, configuration globale
+├── index.html        # SEO, Open Graph/Twitter, Schema.org et détection Netlify Forms
 ├── assets/images/    # images publiques
-├── robots.txt
-└── sitemap.xml
+├── robots.txt        # règles d’exploration
+├── sitemap.xml       # routes indexables
+└── _redirects        # fallback SPA Netlify
 
 src/
 ├── pages/
-│   └── Home.js       # page principale et sections professionnelles
+│   ├── Home.js       # landing page, projets, filtres, animations et formulaire
+│   └── Home.css      # système visuel, bento grid et responsive
 ├── components/
-│   └── Cv/           # CV web A4, PDF/print et styles d'impression
+│   └── Cv/           # CV web A4 et styles d’impression isolés
 ├── layouts/
-│   ├── Navbar/
+│   ├── Navbar/       # navigation sticky, progression et accès rapide mobile
 │   └── Footer/
 ├── App.js            # routage React
 └── index.css
 ```
+
+## Expérience & identité visuelle
+
+- Thème sombre premium avec halos, trame technique et cartes glassmorphism.
+- Grilles Bento, cartes projets avec aperçu animé et bénéfice métier.
+- Rôle professionnel animé, statut de disponibilité et révélations au défilement.
+- Filtres interactifs par compétence : infrastructure, développement/SI et outils métiers.
+- Barre de navigation flottante avec progression de lecture, section active et accès rapide mobile.
+- Animations réduites automatiquement avec `prefers-reduced-motion`.
+- Mise en page mobile-first avec zones tactiles confortables et prévention des débordements horizontaux.
 
 ## Installation locale
 
@@ -105,7 +117,7 @@ Le dossier généré est `build/`.
 - Publish directory : `build`
 - Framework : Create React App
 
-Le formulaire Netlify doit conserver `name="contact"`, `method="POST"` et `data-netlify="true"`.
+Le formulaire Netlify conserve `name="contact"`, `method="POST"` et `data-netlify="true"`. Une forme HTML masquée dans `public/index.html` permet à Netlify de détecter le formulaire au build ; les noms de ses champs doivent rester alignés avec le formulaire React.
 
 ## Téléchargement du CV
 

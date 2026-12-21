@@ -110,8 +110,41 @@
 .cv-footer { margin-top: auto; height: 10mm; display: flex; justify-content: space-between; align-items: flex-end; border-top: 1px solid #1a2638; color: #728197; font-size: 6.5pt; }
 
 @media screen and (max-width: 900px) {
-  .cv-page { overflow-x: auto; justify-content: flex-start; }
-  .cv-sheet { flex: 0 0 auto; transform-origin: top left; }
+  .cv-page { overflow-x: hidden; justify-content: center; padding-top: 92px; }
+  .cv-sheet { width: min(100%, 210mm); height: auto; grid-template-columns: 1fr; overflow: visible; }
+  .cv-sidebar, .cv-main { height: auto; }
+  .cv-sidebar { padding: 28px clamp(20px, 6vw, 48px); text-align: left; }
+  .cv-avatar { width: 90px; height: 90px; margin: 0 0 16px; font-size: 30px; }
+  .cv-sidebar h1 { font-size: 1.3rem; }
+  .cv-role, .cv-location { font-size: .82rem; }
+  .cv-location { margin-bottom: 24px; }
+  .cv-sidebar-block { margin-bottom: 22px; }
+  .cv-sidebar-block h2 { margin-bottom: 10px; padding-bottom: 5px; font-size: .78rem; }
+  .cv-sidebar-block p { margin: 5px 0; font-size: .82rem; }
+  .cv-tags { gap: 6px; }
+  .cv-tags span, .cv-tech span { padding: 6px 8px; font-size: .72rem; }
+  .cv-stats { gap: 6px; }
+  .cv-stats div { min-height: 64px; }
+  .cv-stats strong { font-size: 1.15rem; }
+  .cv-stats span { font-size: .62rem; }
+  .cv-languages div { margin: 8px 0; font-size: .82rem; }
+  .cv-main { padding: 28px clamp(20px, 6vw, 48px); }
+  .cv-header { min-height: 88px; height: auto; gap: 12px; }
+  .cv-header h2 { font-size: clamp(1.15rem, 4vw, 1.5rem); }
+  .cv-header p { font-size: .8rem; }
+  .cv-available { font-size: .7rem; }
+  .cv-section-block { margin-top: 24px; }
+  .cv-section-block h2 { margin-bottom: 12px; font-size: .8rem; }
+  .cv-section-block h2 b { width: 28px; height: 28px; margin-right: 8px; font-size: .8rem; }
+  .cv-section-block p { font-size: .84rem; }
+  .cv-project-grid { gap: 8px; }
+  .cv-project-grid div { min-height: 64px; padding: 8px 10px; }
+  .cv-project-grid strong { font-size: .74rem; }
+  .cv-project-grid span { margin-top: 3px; font-size: .67rem; }
+  .cv-tech { gap: 6px; }
+  .cv-orientation { padding: 12px; }
+  .cv-footer { min-height: 52px; height: auto; gap: 10px; flex-wrap: wrap; padding-top: 10px; font-size: .68rem; }
+  .cv-print-button { right: 16px; bottom: 82px; }
 }
 
 @media print {
@@ -120,7 +153,8 @@
   .cv-page { min-height: 297mm; height: 297mm; padding: 0; margin: 0; overflow: hidden; background: #0b1120; }
   .no-print { display: none !important; }
   .navbar, .footer { display: none !important; }
-  .cv-sheet { width: 210mm; height: 297mm; min-height: 297mm; max-height: 297mm; box-shadow: none; break-after: avoid; break-before: avoid; break-inside: avoid; page-break-after: avoid; page-break-before: avoid; page-break-inside: avoid; }
-  .cv-sidebar, .cv-main { break-inside: avoid; page-break-inside: avoid; }
+  .cv-sheet { width: 210mm; height: 297mm; min-height: 297mm; max-height: 297mm; grid-template-columns: 31.5% 68.5%; overflow: hidden; box-shadow: none; break-after: avoid; break-before: avoid; break-inside: avoid; page-break-after: avoid; page-break-before: avoid; page-break-inside: avoid; }
+  .cv-sidebar { height: 297mm; padding: 12mm 7mm 8mm; text-align: center; }
+  .cv-main { height: 297mm; padding: 13mm 9mm 6mm; }
   * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
 }
